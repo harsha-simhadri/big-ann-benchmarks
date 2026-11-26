@@ -23,7 +23,7 @@ class Warm(BaseStreamingANN):
 
     "mode": "partition" in the run group (or WARM_MODE=partition in the environment) selects the
     experimental partition tier instead
-    (writerslogic_warm.PartitionIndex, docs/research/STREAMING-L22.md): exact brute force until
+    (writerslogic_warm.PartitionIndex): exact brute force until
     the first search with "train_at" live rows, then 5,000 fixed k-means lists with a SOAR spill,
     4-bit PQ residual codes and an exact reorder. Group keys: "reorder" (317), "lists" (5000),
     "train_at" (1000000), "T"; query key: "nprobe" (250). The graph and consolidation keys are
