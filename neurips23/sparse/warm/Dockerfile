@@ -13,3 +13,8 @@ RUN GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/writerslogic/warm.git /ho
     && maturin build --release --features python -i python3 -o /home/app/wheels \
     && pip3 install /home/app/wheels/*.whl
 WORKDIR /home/app
+
+# The warm-python wheel depends on numpy>=1.26, so the wheel install above pulls NumPy 2.x over the
+# harness image's pinned numpy 1.24.2, and scipy 1.10.1 (built against NumPy 1.x) then fails to import
+# with "_ARRAY_API not found". Re-pin NumPy 1.x after the wheel install; keep this layer last.
+RUN pip3 install "numpy>=1.26,<2"
