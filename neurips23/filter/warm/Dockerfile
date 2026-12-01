@@ -7,7 +7,7 @@ RUN pip3 install maturin
 
 # WARM (WritersLogic Adaptive Retention & Memory), pinned to one commit. This ARG is the only
 # place the revision is set; change it here and rebuild.
-ARG WARM_COMMIT=58a816b6aedf787f25f2497ecc35972a6bea9ebd
+ARG WARM_COMMIT=7db3d7f05009dc41ff71801dbebaaab48cf92f0e
 RUN GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/writerslogic/warm.git /home/app/warm \
     && cd /home/app/warm && git checkout ${WARM_COMMIT} \
     && maturin build --release --features python -i python3 -o /home/app/wheels \
