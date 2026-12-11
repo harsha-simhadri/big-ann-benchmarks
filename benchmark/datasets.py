@@ -566,8 +566,8 @@ class MSMarcoWebSearchDataset(BillionScaleDatasetCompetitionFormat):
             None
         )
         self.basedir = os.path.join(BASEDIR, "msmarco_websearch")
-        self.base_url = "https://msmarco.z22.web.core.windows.net/msmarcowebsearch/vectors/SimANS/passage_vectors/vectors.bin"
-        self.query_url = "https://msmarco.z22.web.core.windows.net/msmarcowebsearch/vectors/SimANS/query_vectors/vectors.bin"
+        self.base_url = "https://msmarco-gkbqakfehxgtezgg.b01.azurefd.net/msmarcowebsearch/vectors/SimANS/passage_vectors/vectors.bin"
+        self.query_url = "https://msmarco-gkbqakfehxgtezgg.b01.azurefd.net/msmarcowebsearch/vectors/SimANS/query_vectors/vectors.bin"
         self.gt_url = "https://comp21storage.z5.web.core.windows.net/msmarcowebsearch/"
 
     def prepare(self, skip_data=False, original_size=101070374):
