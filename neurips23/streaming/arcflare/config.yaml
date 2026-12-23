@@ -1,0 +1,103 @@
+random-xs:
+  arcflare:
+    docker-tag: neurips23-streaming-arcflare
+    module: neurips23.streaming.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
+        query-args: |
+          [{"ef": 64}]
+
+random-xs-clustered:
+  arcflare:
+    docker-tag: neurips23-streaming-arcflare
+    module: neurips23.streaming.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
+        query-args: |
+          [{"ef": 64}]
+
+msturing-1M:
+  arcflare:
+    docker-tag: neurips23-streaming-arcflare
+    module: neurips23.streaming.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
+        query-args: |
+          [{"ef": 64}, {"ef": 128}]
+
+msturing-10M:
+  arcflare:
+    docker-tag: neurips23-streaming-arcflare
+    module: neurips23.streaming.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
+        query-args: |
+          [{"ef": 64}, {"ef": 128}]
+
+msspacev-1M:
+  arcflare:
+    docker-tag: neurips23-streaming-arcflare
+    module: neurips23.streaming.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
+        query-args: |
+          [{"ef": 64}, {"ef": 128}]
+
+msspacev-10M:
+  arcflare:
+    docker-tag: neurips23-streaming-arcflare
+    module: neurips23.streaming.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
+        query-args: |
+          [{"ef": 64}, {"ef": 128}]
+
+wikipedia-1M:
+  arcflare:
+    docker-tag: neurips23-streaming-arcflare
+    module: neurips23.streaming.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
+        query-args: |
+          [{"ef": 64}, {"ef": 128}]
+
+wikipedia-35M:
+  arcflare:
+    docker-tag: neurips23-streaming-arcflare
+    module: neurips23.streaming.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
+        query-args: |
+          [{"ef": 64}, {"ef": 128}]

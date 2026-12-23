@@ -1,0 +1,29 @@
+random-xs:
+  arcflare:
+    docker-tag: neurips23-ood-arcflare
+    module: neurips23.ood.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "auto"}]
+        query-args: |
+          [{"ef": 64}, {"ef": 128}]
+
+text2image-10M:
+  arcflare:
+    docker-tag: neurips23-ood-arcflare
+    module: neurips23.ood.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 32, "ef_construction": 200, "quantization": "perdim_sq8"}]
+        query-args: |
+          [
+          {"ef": 64},
+          {"ef": 128},
+          {"ef": 256}
+          ]

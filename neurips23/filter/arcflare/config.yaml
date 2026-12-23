@@ -1,0 +1,35 @@
+random-filter-s:
+  arcflare:
+    docker-tag: neurips23-filter-arcflare
+    module: neurips23.filter.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
+        query-args: |
+          [{"ef": 64}, {"ef": 128}]
+
+yfcc-10M:
+  arcflare:
+    docker-tag: neurips23-filter-arcflare
+    module: neurips23.filter.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 24, "ef_construction": 200, "quantization": "sq4u"}]
+        query-args: |
+          [
+          {"ef": 16},
+          {"ef": 32},
+          {"ef": 48},
+          {"ef": 64},
+          {"ef": 96},
+          {"ef": 128},
+          {"ef": 192},
+          {"ef": 256},
+          {"ef": 384}
+          ]
