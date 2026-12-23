@@ -23,8 +23,13 @@ yfcc-10M:
           [{"m": 24, "ef_construction": 200, "quantization": "sq4u"}]
         query-args: |
           [
+          {"ef": 16},
           {"ef": 32},
+          {"ef": 48},
           {"ef": 64},
+          {"ef": 96},
           {"ef": 128},
-          {"ef": 256}
+          {"ef": 192},
+          {"ef": 256},
+          {"ef": 384}
           ]

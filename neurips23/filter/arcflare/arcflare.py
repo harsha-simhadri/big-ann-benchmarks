@@ -25,18 +25,15 @@ class ArcFlare(BaseFilterANN):
         self.quantization = index_params.get("quantization", "sq4u")
         self.ef = 64
         self.index = None
-        self._postings = []
         self._res = None
 
     def fit(self, dataset):
         ds = DATASETS[dataset]()
-        xb = np.ascontiguousarray(ds.get_dataset(), dtype=np.float32)
-        meta = ds.get_dataset_metadata().tocsc()
+        raw = ds.get_dataset()
+        dtype = np.uint8 if raw.dtype == np.uint8 else np.float32
+        xb = np.ascontiguousarray(raw, dtype=dtype)
+        meta = ds.get_dataset_metadata().tocsr()
         meta.sort_indices()
-        self._postings = [
-            meta.indices[meta.indptr[c] : meta.indptr[c + 1]].astype(np.uint32, copy=False)
-            for c in range(meta.shape[1])
-        ]
         self.index = arcflare.Index(
             dimension=int(ds.d),
             metric=self._metric,
@@ -45,6 +42,7 @@ class ArcFlare(BaseFilterANN):
             quantization=self.quantization,
         )
         self.index.build(xb)
+        self.index.build_tags(meta.indptr, meta.indices, int(meta.shape[1]))
 
     def load_index(self, dataset):
         return False
@@ -55,25 +53,9 @@ class ArcFlare(BaseFilterANN):
 
     def filtered_query(self, X, filter, k):
         xq = np.ascontiguousarray(X, dtype=np.float32)
-        nq = xq.shape[0]
-        k = int(k)
-        out = np.full((nq, k), -1, dtype=np.int64)
-        indptr = filter.indptr
-        indices = filter.indices
-        postings = self._postings
-        for i in range(nq):
-            tags = indices[indptr[i] : indptr[i + 1]]
-            if len(tags) == 0:
-                out[i] = self.index.search(xq[i], k=k, ef=self.ef)
-                continue
-            cand = postings[int(tags[0])]
-            for t in tags[1:]:
-                cand = np.intersect1d(cand, postings[int(t)], assume_unique=True)
-                if cand.size == 0:
-                    break
-            if cand.size > 0:
-                out[i] = self.index.search(xq[i], ids=cand, k=k, ef=self.ef)
-        self._res = out
+        self._res = self.index.search_batch_tags(
+            xq, filter.indptr, filter.indices, k=int(k), ef=self.ef
+        )
 
     def get_results(self):
         return self._res
