@@ -9,7 +9,7 @@ random-filter-s:
         args: |
           [{"m": 24, "ef_construction": 128, "quantization": "sq4u"}]
         query-args: |
-          [{"ef": 64}, {"ef": 128}]
+          [{"ef": 64, "rerank_n": 0}, {"ef": 128, "rerank_n": 0}]
 
 yfcc-10M:
   arcflare:
@@ -20,16 +20,16 @@ yfcc-10M:
     run-groups:
       base:
         args: |
-          [{"m": 24, "ef_construction": 200, "quantization": "sq4u"}]
+          [{"m": 24, "ef_construction": 200, "quantization": "sq4u", "pca_dim": 128, "skip_global_graph": true}]
         query-args: |
           [
-          {"ef": 16},
-          {"ef": 32},
-          {"ef": 48},
-          {"ef": 64},
-          {"ef": 96},
-          {"ef": 128},
-          {"ef": 192},
-          {"ef": 256},
-          {"ef": 384}
+          {"ef": 12, "rerank_n": 0},
+          {"ef": 16, "rerank_n": 0},
+          {"ef": 20, "rerank_n": 0},
+          {"ef": 24, "rerank_n": 0},
+          {"ef": 32, "rerank_n": 0},
+          {"ef": 64, "rerank_n": 0},
+          {"ef": 128, "rerank_n": 0},
+          {"ef": 256, "rerank_n": 0},
+          {"ef": 512, "rerank_n": 0}
           ]

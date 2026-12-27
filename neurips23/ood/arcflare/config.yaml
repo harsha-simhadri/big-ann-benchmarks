@@ -20,10 +20,10 @@ text2image-10M:
     run-groups:
       base:
         args: |
-          [{"m": 32, "ef_construction": 200, "quantization": "perdim_sq8"}]
+          [{"m": 32, "ef_construction": 200, "quantization": "perdim_sq8", "emeans_clusters": 256}]
         query-args: |
           [
-          {"ef": 64},
-          {"ef": 128},
-          {"ef": 256}
+          {"ef": 64, "rerank_n": 0},
+          {"ef": 128, "rerank_n": 0},
+          {"ef": 256, "rerank_n": 0}
           ]

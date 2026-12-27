@@ -50,6 +50,19 @@ msturing-10M:
         query-args: |
           [{"ef": 64}, {"ef": 128}]
 
+msturing-10M-clustered:
+  arcflare:
+    docker-tag: neurips23-streaming-arcflare
+    module: neurips23.streaming.arcflare.arcflare
+    constructor: ArcFlare
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"m": 48, "ef_construction": 256, "quantization": "sq4u", "defer_build": true, "rebalance_at": [{"at": 4000000, "m": 48, "ef_construction": 256}]}]
+        query-args: |
+          [{"ef": 1536, "rerank_n": 1536}, {"ef": 1792, "rerank_n": 1792}, {"ef": 2048, "rerank_n": 2048}]
+
 msspacev-1M:
   arcflare:
     docker-tag: neurips23-streaming-arcflare
