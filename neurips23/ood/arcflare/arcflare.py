@@ -24,9 +24,14 @@ class ArcFlare(BaseOODANN):
         self.ef_construction = int(index_params.get("ef_construction", 200))
         self.quantization = index_params.get("quantization", "auto")
         self.emeans_clusters = int(index_params.get("emeans_clusters", 0))
+        self.quantized_build = bool(index_params.get("quantized_build", False))
+        self.shuffle_order = bool(index_params.get("shuffle_order", False))
+        self.refine_passes = int(index_params.get("refine_passes", 0))
+        self.refine_alpha = float(index_params.get("refine_alpha", 1.15))
         self.n_threads = int(index_params.get("n_threads", 0))
         self.ef = 64
         self.rerank_n = 0
+        self.adaptive_stop = 0.0
         self.index = None
         self._res = None
 
@@ -41,6 +46,10 @@ class ArcFlare(BaseOODANN):
             quantization=self.quantization,
             advanced=arcflare.AdvancedConfig(
                 emeans_clusters=self.emeans_clusters,
+                quantized_build=self.quantized_build,
+                shuffle_order=self.shuffle_order,
+                refine_passes=self.refine_passes,
+                refine_alpha=self.refine_alpha,
                 n_threads=self.n_threads,
             ),
         )
@@ -56,7 +65,10 @@ class ArcFlare(BaseOODANN):
                 k=int(k),
                 ef=self.ef,
                 n_threads=self.n_threads,
-                advanced=arcflare.AdvancedSearchConfig(rerank_n=self.rerank_n),
+                advanced=arcflare.AdvancedSearchConfig(
+                    rerank_n=self.rerank_n,
+                    adaptive_stop=self.adaptive_stop,
+                ),
             )
         )
         self._res = self.index.search_batch(xq, k=int(k), ef=self.ef)
@@ -67,6 +79,7 @@ class ArcFlare(BaseOODANN):
     def set_query_arguments(self, query_args):
         self.ef = int(query_args.get("ef", 64))
         self.rerank_n = int(query_args.get("rerank_n", 0))
+        self.adaptive_stop = float(query_args.get("adaptive_stop", 0.0))
 
     def __str__(self):
         em = f"_em{self.emeans_clusters}" if self.emeans_clusters > 0 else ""
