@@ -23,6 +23,8 @@ class ArcFlare(BaseOODANN):
         self.m = int(index_params.get("m", 32))
         self.ef_construction = int(index_params.get("ef_construction", 200))
         self.quantization = index_params.get("quantization", "auto")
+        self.alpha = float(index_params.get("alpha", 1.0))
+        self.keep_pruned = bool(index_params.get("keep_pruned", False))
         self.emeans_clusters = int(index_params.get("emeans_clusters", 0))
         self.quantized_build = bool(index_params.get("quantized_build", False))
         self.shuffle_order = bool(index_params.get("shuffle_order", False))
@@ -31,6 +33,7 @@ class ArcFlare(BaseOODANN):
         self.n_threads = int(index_params.get("n_threads", 0))
         self.ef = 64
         self.rerank_n = 0
+        self.term_eps = -1.0
         self.adaptive_stop = 0.0
         self.index = None
         self._res = None
@@ -45,6 +48,8 @@ class ArcFlare(BaseOODANN):
             ef_construction=self.ef_construction,
             quantization=self.quantization,
             advanced=arcflare.AdvancedConfig(
+                alpha=self.alpha,
+                keep_pruned=self.keep_pruned,
                 emeans_clusters=self.emeans_clusters,
                 quantized_build=self.quantized_build,
                 shuffle_order=self.shuffle_order,
@@ -67,6 +72,7 @@ class ArcFlare(BaseOODANN):
                 n_threads=self.n_threads,
                 advanced=arcflare.AdvancedSearchConfig(
                     rerank_n=self.rerank_n,
+                    term_eps=self.term_eps,
                     adaptive_stop=self.adaptive_stop,
                 ),
             )
@@ -79,8 +85,15 @@ class ArcFlare(BaseOODANN):
     def set_query_arguments(self, query_args):
         self.ef = int(query_args.get("ef", 64))
         self.rerank_n = int(query_args.get("rerank_n", 0))
+        self.term_eps = float(query_args.get("term_eps", -1.0))
         self.adaptive_stop = float(query_args.get("adaptive_stop", 0.0))
 
     def __str__(self):
+        alpha_s = f"_a{self.alpha:g}" if self.alpha != 1.0 else ""
+        kp = "_kp1" if self.keep_pruned else ""
+        qb = "_qb1" if self.quantized_build else ""
+        ref = f"_ref{self.refine_passes}" if self.refine_passes > 0 else ""
         em = f"_em{self.emeans_clusters}" if self.emeans_clusters > 0 else ""
-        return f"arcflare_m{self.m}_efc{self.ef_construction}_{self.quantization}{em}_ef{self.ef}_rr{self.rerank_n}"
+        te = f"_te{self.term_eps:g}" if self.term_eps >= 0.0 else ""
+        ast = f"_astop{self.adaptive_stop:g}" if self.adaptive_stop > 0.0 else ""
+        return f"arcflare_m{self.m}_efc{self.ef_construction}_{self.quantization}{alpha_s}{kp}{qb}{ref}{em}_ef{self.ef}_rr{self.rerank_n}{te}{ast}"
