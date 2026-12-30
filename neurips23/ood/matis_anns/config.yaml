@@ -1,0 +1,62 @@
+text2image-10M:
+    matis_anns:
+      docker-tag: neurips23-ood-matis_anns
+      module: neurips23.ood.matis_anns.matis_anns
+      constructor: MatisAnns
+      base-args: ["@metric"]
+      run-groups:
+        full:
+          args: |
+            [{"version": "main", "T": 8,
+              "build": [
+                {"rows": [0, 5000000, "learn.fbin"]},
+                {"rows": [20000000, 10000000, "learn2.fbin"]},
+                {"rows": [40000000, 50000, "stopq.fbin"]},
+                {"anns": {"algorithm": "ours", "query_learn": "learn.fbin", "query_learn_gt": "learn_gt.ibin", "threads": 8,
+                          "base16": 1, "learn_gt_R": 64, "index": "best_", "model_learn": 50000, "R": 24, "lbuild": 200,
+                          "long_answers": 40, "block": 7140, "head_bytes": 804, "tail_clip": 0.007, "tail_pad": 8,
+                          "learn2": "learn2.fbin", "entry_points": 64, "entry_classes": 4096, "reuse": 1}},
+                {"tool": ["gorder_tool", "best_graph.bin", 5, "best_gorder.ibin"], "skip_if": "best_gorder.ibin"},
+                {"refine": {"algorithm": "ours", "index": "best_", "exact": "refine", "threads": 8}},
+                {"gt": ["stopq.fbin", "stopq_gt.ibin", 10], "skip_if": "stopq_gt.ibin"},
+                {"cli": ["search", {"algorithm": "ours", "index": "best_", "block": 7140, "batch": 64, "entry_rows": 1,
+                         "entry_batch": 1, "sort_class": 1, "align_records": 1, "exact": "refine",
+                         "order": "best_gorder.ibin", "coarse_qsig": 1, "entry_classes": 1, "runs": 1, "warmup": 0, "results": "stop_dump.csv",
+                         "query": "stopq.fbin", "gt": "stopq_gt.ibin", "stop_dump": "stop_dump.bin",
+                         "query_args": "ls=200 entry_use=8 coarse_k=2.85 el_min=24 el_grow=24 coarse_pos=40"}]},
+                {"tool_log": ["stop_train.log", "stop_train", "stop_dump.bin", "stopq_gt.ibin", "stop_model.txt",
+                              "recalls=0.88,0.885,0.89,0.895,0.9,0.905,0.91,0.915,0.92,0.93"]},
+                {"remove": ["stop_dump.bin"]}
+              ],
+              "search": {"algorithm": "ours", "index": "best_", "block": 7140, "batch": 64, "entry_rows": 1,
+                         "entry_batch": 1, "sort_class": 1, "align_records": 1, "exact": "refine",
+                         "order": "best_gorder.ibin", "coarse_qsig": 1, "entry_classes": 1, "huge_pages": 1, "stop_model": "stop_model.txt"}}]
+          query-args: |
+            [{"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.88},
+             {"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.885},
+             {"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.89},
+             {"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.895},
+             {"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.9},
+             {"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.905},
+             {"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.91},
+             {"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.915},
+             {"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.92},
+             {"ls": 200, "entry_use": 8, "coarse_k": 2.85, "coarse_pos": 40, "el_min": 24, "stop_recall": 0.93}]
+random-xs:
+    matis_anns:
+      docker-tag: neurips23-ood-matis_anns
+      module: neurips23.ood.matis_anns.matis_anns
+      constructor: MatisAnns
+      base-args: ["@metric"]
+      run-groups:
+        base:
+          args: |
+            [{"version": "small", "T": 4,
+              "build": [
+                {"synth": [20000, "learn.fbin", 0.3]},
+                {"anns": {"algorithm": "ours", "query_learn": "learn.fbin", "query_learn_gt": "learn_gt.ibin", "threads": 4,
+                          "index": "t_", "R": 16, "lbuild": 64, "tail": 16, "refine": 0}}
+              ],
+              "search": {"algorithm": "ours", "index": "t_"}}]
+          query-args: |
+            [{"ls": 10}, {"ls": 20}, {"ls": 40}]
