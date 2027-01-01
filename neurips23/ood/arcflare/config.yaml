@@ -30,12 +30,3 @@ text2image-10M:
           {"ef": 512, "rerank_n": 256, "term_eps": 0.02},
           {"ef": 512, "rerank_n": 0}
           ]
-      high-recall:
-        args: |
-          [{"m": 32, "ef_construction": 300, "alpha": 1.2, "keep_pruned": true, "quantized_build": true, "quantization": "perdim_sq8", "emeans_clusters": 256, "fp32_rerank": true}]
-        query-args: |
-          [
-          {"ef": 512, "rerank_n": 512},
-          {"ef": 1024, "rerank_n": 512},
-          {"ef": 2048, "rerank_n": 1024}
-          ]
