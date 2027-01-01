@@ -1,0 +1,70 @@
+sparse-1M:
+  arcflare:
+    docker-tag: neurips23-sparse-arcflare
+    module: neurips23.sparse.arcflare.arcflare
+    constructor: ArcFlareSparse
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"block_size": 4096, "min_weight": 0.0, "inv_keep_mass": 0.85},
+           {"block_size": 4096, "min_weight": 0.0, "inv_keep_mass": 1.0}]
+        query-args: |
+          [
+          {"query_mass_ratio": 0.5, "heap_relax": 0.45, "rerank": 24},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.45, "rerank": 32},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.45, "rerank": 48},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.55, "rerank": 24},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.45, "rerank": 64},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.55, "rerank": 32},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.45, "rerank": 48},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.55, "rerank": 48},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.55, "rerank": 64},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.6, "rerank": 32},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.55, "rerank": 48},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.55, "rerank": 64},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.6, "rerank": 48},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.6, "rerank": 64},
+          {"query_mass_ratio": 0.7, "heap_relax": 0.55, "rerank": 64},
+          {"query_mass_ratio": 0.7, "heap_relax": 0.6, "rerank": 48},
+          {"query_mass_ratio": 0.7, "heap_relax": 0.6, "rerank": 64},
+          {"query_mass_ratio": 0.7, "heap_relax": 0.6, "rerank": 128},
+          {"query_mass_ratio": 0.85, "heap_relax": 0.75, "rerank": 64},
+          {"query_mass_ratio": 0.85, "heap_relax": 0.75, "rerank": 128},
+          {"query_mass_ratio": 0.9, "heap_relax": 0.85, "rerank": 64}
+          ]
+sparse-full:
+  arcflare:
+    docker-tag: neurips23-sparse-arcflare
+    module: neurips23.sparse.arcflare.arcflare
+    constructor: ArcFlareSparse
+    base-args: ["@metric"]
+    run-groups:
+      base:
+        args: |
+          [{"block_size": 4096, "min_weight": 0.0, "inv_keep_mass": 0.85},
+           {"block_size": 4096, "min_weight": 0.0, "inv_keep_mass": 1.0}]
+        query-args: |
+          [
+          {"query_mass_ratio": 0.5, "heap_relax": 0.45, "rerank": 24},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.45, "rerank": 32},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.45, "rerank": 48},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.55, "rerank": 24},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.45, "rerank": 64},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.55, "rerank": 32},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.45, "rerank": 48},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.55, "rerank": 48},
+          {"query_mass_ratio": 0.5, "heap_relax": 0.55, "rerank": 64},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.6, "rerank": 32},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.55, "rerank": 48},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.55, "rerank": 64},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.6, "rerank": 48},
+          {"query_mass_ratio": 0.6, "heap_relax": 0.6, "rerank": 64},
+          {"query_mass_ratio": 0.7, "heap_relax": 0.55, "rerank": 64},
+          {"query_mass_ratio": 0.7, "heap_relax": 0.6, "rerank": 48},
+          {"query_mass_ratio": 0.7, "heap_relax": 0.6, "rerank": 64},
+          {"query_mass_ratio": 0.7, "heap_relax": 0.6, "rerank": 128},
+          {"query_mass_ratio": 0.85, "heap_relax": 0.75, "rerank": 64},
+          {"query_mass_ratio": 0.85, "heap_relax": 0.75, "rerank": 128},
+          {"query_mass_ratio": 0.9, "heap_relax": 0.85, "rerank": 64}
+          ]
